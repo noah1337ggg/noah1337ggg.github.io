@@ -7,13 +7,13 @@ const collections = (await getCollection("pages"))
 ---
 <BaseLayout title="Collections">
   <section class="interior-hero">
-    <div class="eyebrow"><span>04 / GATHERED THINGS</span><span>PERSONAL INDEX</span></div>
+    <div class="eyebrow"><span>04 / GATHERED THINGS</span><span>PERSONAL INDEX</span></a>
     <h1 class="interior-title" data-reveal>Collections<span>.</span></h1>
     <p class="interior-intro" data-reveal>Pequenos arquivos de coisas que merecem ser revisitadas.</p>
   </section>
   <section class="collection-list">
     {collections.map((entry, index) => (
-      <div class="collection-row" data-reveal>
+      <a class="collection-row" href={`/collections/${entry.id.split("/").pop()}/`} data-reveal>
         <span class="eyebrow">COL. {String(index + 1).padStart(3, "0")}</span>
         <h2>{entry.data.titulo ?? entry.id.split("/").pop()}</h2>
         <span>{entry.data.descricao ?? ""}</span>
