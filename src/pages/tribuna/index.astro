@@ -1,17 +1,27 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getCollection } from "astro:content";
+
+const issues = (await getCollection("pages"))
+  .filter((entry) => entry.id.startsWith("tribuna/"))
+  .sort((a, b) => Number(b.data.numero ?? 0) - Number(a.data.numero ?? 0));
 ---
 <BaseLayout title="Tribuna">
   <section class="tribuna-hero">
-    <div class="eyebrow"><span>05 / INDEPENDENT PUBLICATION</span><span>ISSN  —  NOAH HARRISON</span></div>
+    <div class="eyebrow"><span>05 / INDEPENDENT PUBLICATION</span><span>ISSN — NOAH HARRISON</span></div>
     <p class="tribuna-overline">A REVISTA DE</p>
     <h1 class="tribuna-title">TRIBUNA<span>®</span></h1>
     <div class="tribuna-subline"><span>IDEIAS, CULTURA & OUTRAS OBSERVAÇÕES</span><span>DESDE 2026</span></div>
   </section>
   <section class="issue-list">
     <div class="section-heading"><span class="eyebrow">THE ARCHIVE</span><span class="eyebrow">ISSUES / 001—∞</span></div>
-    <a href="#" class="issue-row" data-reveal><span class="eyebrow">N.º 03 / 25 DEZ 2026</span><h2>Entre máscaras, ideias e descobertas</h2><span class="issue-status">[LINK DA EDIÇÃO]</span><b>↗</b></a>
-    <a href="#" class="issue-row" data-reveal><span class="eyebrow">N.º 02 / 18 DEZ 2026</span><h2>A decadência do álbum de estúdio</h2><span class="issue-status">[LINK DA EDIÇÃO]</span><b>↗</b></a>
-    <a href="#" class="issue-row" data-reveal><span class="eyebrow">N.º 01 / 30 NOV 2026</span><h2>[Título da primeira edição]</h2><span class="issue-status">[LINK DA EDIÇÃO]</span><b>↗</b></a>
+    {issues.map((issue) => (
+      <article class="issue-row" data-reveal>
+        <span class="eyebrow">N.º {String(issue.data.numero ?? "").padStart(2, "0")} / {issue.data.data ?? ""}</span>
+        <h2>{issue.data.titulo ?? issue.id.split("/").pop()}</h2>
+        <span class="issue-status">{issue.data.creditos ?? "NOAH HARRISON"}</span>
+        <b>↗</b>
+      </article>
+    ))}
   </section>
 </BaseLayout>
