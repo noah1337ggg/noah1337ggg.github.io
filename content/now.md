@@ -1,22 +1,24 @@
 ---
-data: [data]
+data: 01/01/2027
 ---
 ## Estudando
 
-[o que você está estudando]
+Matemática, Economia, Design, Alemão, Literatura e Física.
 
 ## Fazendo
 
-[o que você está fazendo]
+Trabalhando no meu site.
 
 ## Lendo
 
-[o que você está lendo]
+A Morte de Ivan Ilitch - Lev Tolstói
 
 ## Ouvindo
 
-[o que você está ouvindo]
+The Beatles - Sgt. Pepper's Lonely Hearts Club Band (1967) e Abbey Road (1969)
+Pink Floyd - Ummagumma (1969) e The Piper at the Gates of Dawn (1967)
+Jorge Ben Jor (sempre, né?), Djavan, Paul McCartney, John Lennon, Rita Lee, Tropicália e Os Mutantes.
 
 ## Explorando
 
-[o que você está explorando]
+Novos rumos para a minha vida.
