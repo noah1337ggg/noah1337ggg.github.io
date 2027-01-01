@@ -1,5 +1,10 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getCollection } from "astro:content";
+
+const entries = (await getCollection("pages"))
+  .filter((entry) => entry.id.startsWith("journal/") && !entry.id.endsWith("/modelo"))
+  .sort((a, b) => String(b.data.data ?? "").localeCompare(String(a.data.data ?? "")));
 ---
 <BaseLayout title="Journal">
   <section class="interior-hero">
@@ -9,7 +14,12 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
   </section>
   <section class="content-list">
     <div class="section-heading"><span class="eyebrow">LATEST ENTRIES</span><span class="eyebrow">2027 — ∞</span></div>
-    <article class="journal-entry" data-reveal><span class="eyebrow">00.00.2027 / RASCUNHO</span><h2>[Título do primeiro texto]</h2><p>[Substitua este parágrafo pelo resumo ou início do texto.]</p><a href="#" class="text-link">LER TEXTO ↗</a></article>
-    <article class="journal-entry" data-reveal><span class="eyebrow">00.00.2027 / RASCUNHO</span><h2>[Título do segundo texto]</h2><p>[Uma breve descrição da publicação.]</p><a href="#" class="text-link">LER TEXTO ↗</a></article>
+    {entries.length ? entries.map((entry) => (
+      <article class="journal-entry" data-reveal>
+        <span class="eyebrow">{entry.data.data ?? "SEM DATA"} / {entry.data.categoria ?? "JOURNAL"}</span>
+        <h2>{entry.data.titulo ?? entry.id.split("/").pop()}</h2>
+        <p>{entry.data.descricao ?? entry.body.split("\n").find((line) => line.trim() && !line.startsWith("#"))}</p>
+      </article>
+    )) : <p class="empty-state">Ainda não há publicações. Adicione um arquivo Markdown em content/journal/.</p>}
   </section>
 </BaseLayout>
