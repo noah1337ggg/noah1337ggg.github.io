@@ -1,28 +1,79 @@
 # Como editar o Noah
 
-Depois de qualquer mudança: `python3 build.py`. Nunca edite `docs/` à mão, ela é apagada a cada build.
+O site usa Astro para apresentar o conteúdo e Markdown como fonte dos textos. **Edite os arquivos em `content/`, não os textos diretamente nos componentes Astro.** Durante `npm run dev`, o Astro atualiza a página local quando um arquivo é salvo. Na publicação, o conteúdo é incorporado à build estática.
 
-| O que mudar | Onde |
-|---|---|
-| Home (textos, índice, bloco da Tribuna, colofão) | `src/home.html` |
-| Títulos e descrições das seções | `build.py` (chamadas `title(...)`) |
-| Artigos do Journal | um `.md` em `content/journal/` |
-| Now | `content/now.md` (cada `##` vira um bloco) |
-| Projetos | um `.md` em `content/projects/` |
-| Coleções | um `.md` em `content/collections/` (cada `- ` é um item) |
-| Edições da Tribuna | `content/tribuna/002.md`, `003.md`... (cada `##` entra no sumário) |
-| Imagens | pasta `images/`; no texto: `![descrição](images/foto.jpg)` |
-| Links | `[texto](https://...)` no Markdown |
-| Cores e tipografia | variáveis no topo de `src/assets/style.css`; fontes também no `<link>` em `build.py` |
+## Conteúdo
 
-O nome do arquivo vira o endereço: use minúsculas, sem acento nem espaço. Para um item novo, copie o modelo, troque o texto e apague o modelo quando quiser.
+| Seção | Onde editar | Como aparece |
+|---|---|---|
+| Now | `content/now.md` | As seções `##` são renderizadas na página Now. |
+| Journal | Um arquivo `.md` em `content/journal/` | Cada arquivo vira uma entrada na lista e uma página própria. |
+| Projects | Um arquivo `.md` em `content/projects/` | Cada arquivo vira um projeto na grade e uma página própria. |
+| Collections | Um arquivo `.md` em `content/collections/` | Cada arquivo vira uma coleção na lista e uma página própria. |
+| Tribuna | Um arquivo `.md` em `content/tribuna/` | Cada arquivo vira uma edição no arquivo da revista e uma página própria. |
 
-## Testar
-`python3 -m http.server -d docs` e abra http://localhost:8000.
-Confira celular, teclado (Tab), modo escuro, movimento reduzido, Chrome, Firefox e Safari.
+Os arquivos `modelo.md` são modelos para copiar. Não os apague: eles não são publicados nas listas.
 
-## Publicar
-1. Envie estes arquivos para a branch `development/noah-immersive`.
-2. Revise e compare com a versão publicada.
-3. Só depois de aprovar, faça o merge na `main`.
-4. No GitHub: Settings, Pages, Deploy from a branch, `main`, pasta `/docs`.
+### Criar uma entrada
+
+1. Copie o modelo da pasta correspondente.
+2. Dê ao novo arquivo um nome curto, em minúsculas, sem acentos ou espaços. Exemplo: `primeiro-artigo.md`.
+3. Preencha os metadados entre os blocos `---` e escreva o conteúdo em Markdown.
+4. Salve. A nova entrada será detectada automaticamente pelo Astro.
+
+Exemplo de artigo do Journal:
+
+```md
+---
+titulo: Um título
+data: 2027-01-01
+categoria: Anotação
+---
+
+O primeiro parágrafo do texto.
+
+## Um subtítulo
+
+Mais conteúdo, com **negrito**, *itálico*, listas e [links](https://example.com).
+```
+
+### Metadados por seção
+
+- **Journal:** `titulo`, `data`, `categoria`.
+- **Projects:** `titulo`, `descricao`, `estado`, `periodo`.
+- **Collections:** `titulo`, `descricao`. O corpo do Markdown pode conter listas e outros conteúdos.
+- **Tribuna:** `titulo`, `numero`, `data`, `creditos`.
+- **Now:** `data` no frontmatter e títulos de seção com `##`.
+
+## Desenvolvimento e teste
+
+Instale as dependências uma vez:
+
+```sh
+npm install
+```
+
+Inicie o servidor local:
+
+```sh
+npm run dev
+```
+
+Gere a versão estática para verificar a build:
+
+```sh
+npm run build
+npm run preview
+```
+
+O Astro gera as páginas estáticas a partir de `content/`. Não edite `docs/` manualmente nem use `python3 build.py` para a versão Immersive: esse gerador pertence à arquitetura anterior.
+
+## Estrutura técnica
+
+- `src/content.config.ts`: registra a coleção de Markdown do Astro.
+- `src/pages/`: define o desenho e a estrutura das páginas.
+- `src/layouts/BaseLayout.astro`: estrutura compartilhada, navegação e rodapé.
+- `src/styles/global.css`: estilos visuais.
+- `content/`: fonte dos textos e dos metadados.
+
+Em resumo: **conteúdo em Markdown; apresentação em Astro; estilo em CSS.**
