@@ -1,2 +1,3 @@
-# noah1337ggg.github.io
-personal website
+# Noah
+
+Website pessoal estático. `python3 build.py` gera `docs/`. Veja `instructions.md`.

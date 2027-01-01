@@ -1,67 +1,28 @@
-# Noah — instruções de edição
+# Como editar o Noah
 
-Este projeto está sendo reconstruído com Astro. O site publicado em `main` permanece separado desta branch de desenvolvimento.
+Depois de qualquer mudança: `python3 build.py`. Nunca edite `docs/` à mão, ela é apagada a cada build.
 
-## Onde editar os textos
-
-Por enquanto, os textos entre colchetes são placeholders. Substitua-os diretamente nos arquivos abaixo:
-
-| Seção | Arquivo |
+| O que mudar | Onde |
 |---|---|
-| Homepage e frases de abertura | `src/pages/index.astro` |
-| Journal | `src/pages/journal/index.astro` |
-| Now: estudando, fazendo, lendo, ouvindo | `src/pages/now/index.astro` |
-| Projects: nomes, descrições e projetos | `src/pages/projects/index.astro` |
-| Collections: categorias e descrições | `src/pages/collections/index.astro` |
-| Tribuna: edições, títulos, datas e links | `src/pages/tribuna/index.astro` |
+| Home (textos, índice, bloco da Tribuna, colofão) | `src/home.html` |
+| Títulos e descrições das seções | `build.py` (chamadas `title(...)`) |
+| Artigos do Journal | um `.md` em `content/journal/` |
+| Now | `content/now.md` (cada `##` vira um bloco) |
+| Projetos | um `.md` em `content/projects/` |
+| Coleções | um `.md` em `content/collections/` (cada `- ` é um item) |
+| Edições da Tribuna | `content/tribuna/002.md`, `003.md`... (cada `##` entra no sumário) |
+| Imagens | pasta `images/`; no texto: `![descrição](images/foto.jpg)` |
+| Links | `[texto](https://...)` no Markdown |
+| Cores e tipografia | variáveis no topo de `src/assets/style.css`; fontes também no `<link>` em `build.py` |
 
-## Onde editar o visual
+O nome do arquivo vira o endereço: use minúsculas, sem acento nem espaço. Para um item novo, copie o modelo, troque o texto e apague o modelo quando quiser.
 
-- `src/styles/global.css`: cores, tipografia, tamanhos, grids, espaçamentos, responsividade e estados de interação.
-- `src/layouts/BaseLayout.astro`: cabeçalho, navegação global, rodapé, título e descrição padrão.
-- `src/scripts/site.js`: Locomotive Scroll, animações Motion e comportamento do menu.
+## Testar
+`python3 -m http.server -d docs` e abra http://localhost:8000.
+Confira celular, teclado (Tab), modo escuro, movimento reduzido, Chrome, Firefox e Safari.
 
-## Como adicionar conteúdo
-
-1. Abra o arquivo da seção desejada.
-2. Localize o texto entre colchetes ou o bloco correspondente.
-3. Troque somente o conteúdo textual, preservando as tags HTML/Astro.
-4. Para adicionar um item, duplique um bloco `<article>` ou `<a>` equivalente e altere o texto e o endereço do link.
-
-## Desenvolvimento local
-
-Requer Node.js 22 ou superior.
-
-```bash
-npm install
-npm run dev
-```
-
-Para testar a versão de produção:
-
-```bash
-npm run build
-npm run preview
-```
-
-## Bibliotecas principais
-
-- **Astro**: estrutura do site, páginas estáticas e organização do conteúdo.
-- **Locomotive Scroll v5**: rolagem suave, detecção de elementos e efeitos ligados à rolagem.
-- **Motion**: animações de entrada e microinterações.
-
-As dependências são open source. Não adicione bibliotecas sem conferir licença, manutenção, tamanho e necessidade real.
-
-## Regras editoriais e de qualidade
-
-- Não preencher páginas com frases genéricas só para parecerem completas.
-- Não usar imagens decorativas sem função editorial.
-- Cada animação deve comunicar hierarquia, continuidade ou resposta à interação.
-- Nenhuma informação importante pode depender de hover.
-- Preservar navegação por teclado, foco visível e movimento reduzido.
-- No celular, priorizar legibilidade, toque e rolagem nativa.
-- Não colocar credenciais, senhas ou dados privados no repositório.
-
-## Publicação
-
-A branch `development/noah-immersive` é um ambiente de desenvolvimento. Não faça merge para `main` até revisar o resultado visual e testar em desktop e celular.
+## Publicar
+1. Envie estes arquivos para a branch `development/noah-immersive`.
+2. Revise e compare com a versão publicada.
+3. Só depois de aprovar, faça o merge na `main`.
+4. No GitHub: Settings, Pages, Deploy from a branch, `main`, pasta `/docs`.
