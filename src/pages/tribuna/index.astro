@@ -16,12 +16,12 @@ const issues = (await getCollection("pages"))
   <section class="issue-list">
     <div class="section-heading"><span class="eyebrow">THE ARCHIVE</span><span class="eyebrow">ISSUES / 001—∞</span></div>
     {issues.map((issue) => (
-      <article class="issue-row" data-reveal>
+      <a class="issue-row" href={`/tribuna/${issue.id.split("/").pop()}/`} data-reveal>
         <span class="eyebrow">N.º {String(issue.data.numero ?? "").padStart(2, "0")} / {issue.data.data ?? ""}</span>
         <h2>{issue.data.titulo ?? issue.id.split("/").pop()}</h2>
         <span class="issue-status">{issue.data.creditos ?? "NOAH HARRISON"}</span>
         <b>↗</b>
-      </article>
+      </a>
     ))}
   </section>
 </BaseLayout>
