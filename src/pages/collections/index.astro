@@ -1,24 +1,16 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { getCollection } from "astro:content";
-
-const collections = (await getCollection("pages"))
-  .filter((entry) => entry.id.startsWith("collections/"));
 ---
 <BaseLayout title="Collections">
   <section class="interior-hero">
-    <div class="eyebrow"><span>04 / GATHERED THINGS</span><span>PERSONAL INDEX</span></a>
+    <div class="eyebrow"><span>04 / GATHERED THINGS</span><span>PERSONAL INDEX</span></div>
     <h1 class="interior-title" data-reveal>Collections<span>.</span></h1>
     <p class="interior-intro" data-reveal>Pequenos arquivos de coisas que merecem ser revisitadas.</p>
   </section>
   <section class="collection-list">
-    {collections.map((entry, index) => (
-      <a class="collection-row" href={`/collections/${entry.id.split("/").pop()}/`} data-reveal>
-        <span class="eyebrow">COL. {String(index + 1).padStart(3, "0")}</span>
-        <h2>{entry.data.titulo ?? entry.id.split("/").pop()}</h2>
-        <span>{entry.data.descricao ?? ""}</span>
-        <b>↗</b>
-      </div>
-    ))}
+    <div class="collection-row" data-reveal><span class="eyebrow">COL. 001</span><h2>Discos</h2><span>Coleção em formação.</span><b>—</b></div>
+    <div class="collection-row" data-reveal><span class="eyebrow">COL. 002</span><h2>Livros</h2><span>Coleção em formação.</span><b>—</b></div>
+    <div class="collection-row" data-reveal><span class="eyebrow">COL. 003</span><h2>Design</h2><span>Coleção em formação.</span><b>—</b></div>
+    <div class="collection-row" data-reveal><span class="eyebrow">COL. 004</span><h2>Objetos</h2><span>Coleção em formação.</span><b>—</b></div>
   </section>
 </BaseLayout>

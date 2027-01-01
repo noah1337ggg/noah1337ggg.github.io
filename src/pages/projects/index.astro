@@ -1,9 +1,5 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { getCollection } from "astro:content";
-
-const projects = (await getCollection("pages"))
-  .filter((entry) => entry.id.startsWith("projects/") && !entry.id.endsWith("/modelo"));
 ---
 <BaseLayout title="Projects">
   <section class="interior-hero">
@@ -11,15 +7,8 @@ const projects = (await getCollection("pages"))
     <h1 class="interior-title" data-reveal>Projects<span>.</span></h1>
     <p class="interior-intro" data-reveal>Projetos, experiências e investigações em diferentes estágios.</p>
   </section>
-  <section class="project-grid">
-    {projects.length ? projects.map((project, index) => (
-      <a href={`/projects/${project.id.split("/").pop()}/`} class:list={["project-card", index === 0 && "project-card-large"]} data-reveal>
-        <div class:list={["project-art", index % 3 === 0 ? "art-one" : index % 3 === 1 ? "art-two" : "art-three"]}>
-          <span>{String(index + 1).padStart(2, "0")}</span><b>{project.data.titulo ?? project.id.split("/").pop()}</b>
-        </div>
-        <div class="project-caption"><h2>{project.data.titulo ?? project.id.split("/").pop()}</h2><span>{project.data.periodo ?? ""} / {project.data.estado ?? "PROJECT"}</span></div>
-        <p>{project.data.descricao ?? ""}</p>
-      </a>
-    )) : <p class="empty-state">Ainda não há projetos publicados. Adicione arquivos Markdown em content/projects/.</p>}
+  <section class="content-list">
+    <div class="section-heading"><span class="eyebrow">SELECTED WORK</span><span class="eyebrow">2027 — ∞</span></div>
+    <article class="journal-entry" data-reveal><span class="eyebrow">PROJECT ARCHIVE</span><h2>Em preparação</h2><p>Os projetos aparecerão aqui quando houver publicações em <code>content/projects/</code>.</p></article>
   </section>
 </BaseLayout>

@@ -1,10 +1,5 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { getCollection } from "astro:content";
-
-const entries = (await getCollection("pages"))
-  .filter((entry) => entry.id.startsWith("journal/") && !entry.id.endsWith("/modelo"))
-  .sort((a, b) => String(b.data.data ?? "").localeCompare(String(a.data.data ?? "")));
 ---
 <BaseLayout title="Journal">
   <section class="interior-hero">
@@ -14,12 +9,6 @@ const entries = (await getCollection("pages"))
   </section>
   <section class="content-list">
     <div class="section-heading"><span class="eyebrow">LATEST ENTRIES</span><span class="eyebrow">2027 — ∞</span></div>
-    {entries.length ? entries.map((entry) => (
-      <a class="journal-entry" href={`/journal/${entry.id.split("/").pop()}/`} data-reveal>
-        <span class="eyebrow">{entry.data.data ?? "SEM DATA"} / {entry.data.categoria ?? "JOURNAL"}</span>
-        <h2>{entry.data.titulo ?? entry.id.split("/").pop()}</h2>
-        <p>{entry.data.descricao ?? entry.body.split("\n").find((line) => line.trim() && !line.startsWith("#"))}</p>
-      </a>
-    )) : <p class="empty-state">Ainda não há publicações. Adicione um arquivo Markdown em content/journal/.</p>}
+    <article class="journal-entry" data-reveal><span class="eyebrow">ARCHIVE / 2027</span><h2>Em preparação</h2><p>Os textos do Journal aparecerão aqui quando houver publicações em <code>content/journal/</code>.</p></article>
   </section>
 </BaseLayout>
