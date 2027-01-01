@@ -6,7 +6,7 @@ export async function getStaticPaths() {
   const entries = await getCollection("pages");
   return entries
     .filter((entry) => entry.id.startsWith("collections/"))
-    .map((entry) => ({ params: { slug: entry.id.split("/").pop() }, props: { entry } }));
+    .map((entry) => ({ params: { slug: entry.id.split("/").pop()! }, props: { entry } }));
 }
 
 const { entry } = Astro.props;
