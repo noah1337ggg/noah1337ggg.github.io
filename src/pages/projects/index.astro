@@ -1,5 +1,9 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getCollection } from "astro:content";
+
+const projects = (await getCollection("pages"))
+  .filter((entry) => entry.id.startsWith("projects/") && !entry.id.endsWith("/modelo"));
 ---
 <BaseLayout title="Projects">
   <section class="interior-hero">
@@ -8,8 +12,14 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
     <p class="interior-intro" data-reveal>Projetos, experiências e investigações em diferentes estágios.</p>
   </section>
   <section class="project-grid">
-    <article class="project-card project-card-large" data-reveal><div class="project-art art-one"><span>01</span><b>NOAH</b></div><div class="project-caption"><h2>[Nome do projeto]</h2><span>2027 / DIGITAL</span></div><p>[Descrição curta do projeto.]</p></article>
-    <article class="project-card" data-reveal><div class="project-art art-two"><span>02</span><b>STUDY<br/>OBJECT</b></div><div class="project-caption"><h2>[Outro projeto]</h2><span>2027 / RESEARCH</span></div><p>[Descrição curta do projeto.]</p></article>
-    <article class="project-card" data-reveal><div class="project-art art-three"><span>03</span><b>FORM<br/>FOLLOWS</b></div><div class="project-caption"><h2>[Experimento]</h2><span>2027 / EXPERIMENT</span></div><p>[Descrição curta do projeto.]</p></article>
+    {projects.length ? projects.map((project, index) => (
+      <article class:list={["project-card", index === 0 && "project-card-large"]} data-reveal>
+        <div class:list={["project-art", index % 3 === 0 ? "art-one" : index % 3 === 1 ? "art-two" : "art-three"]}>
+          <span>{String(index + 1).padStart(2, "0")}</span><b>{project.data.titulo ?? project.id.split("/").pop()}</b>
+        </div>
+        <div class="project-caption"><h2>{project.data.titulo ?? project.id.split("/").pop()}</h2><span>{project.data.periodo ?? ""} / {project.data.estado ?? "PROJECT"}</span></div>
+        <p>{project.data.descricao ?? ""}</p>
+      </article>
+    )) : <p class="empty-state">Ainda não há projetos publicados. Adicione arquivos Markdown em content/projects/.</p>}
   </section>
 </BaseLayout>
