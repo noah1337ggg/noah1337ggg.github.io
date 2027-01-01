@@ -1,0 +1,35 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+<BaseLayout title="Início" description="Noah. Arquivo pessoal, ideias, projetos e publicações.">
+  <section class="home-hero" data-scroll-section>
+    <div class="eyebrow hero-meta"><span>INDEPENDENT PERSONAL WEBSITE</span><span>01 — 06 / 2027</span></div>
+    <div class="hero-title-wrap">
+      <p class="hero-kicker" data-reveal>Um espaço para pensar, fazer e guardar.</p>
+      <h1 class="hero-title" data-reveal>Noah<span class="hero-period">.</span></h1>
+      <div class="hero-side-note" data-reveal><span class="crosshair">✳</span><p>Notas, projetos, referências e outras formas de curiosidade.</p></div>
+    </div>
+    <div class="hero-bottom">
+      <span class="eyebrow">MACEIÓ, BRASIL</span>
+      <a class="scroll-cue" href="#index" data-scroll-to><span>SCROLL TO EXPLORE</span><i></i></a>
+      <span class="eyebrow">EST. MMXXVII</span>
+    </div>
+  </section>
+
+  <section class="index-section" id="index">
+    <div class="section-heading"><span class="eyebrow">DIRECTORY / 001</span><span class="eyebrow">SELECIONE UMA ENTRADA ↘</span></div>
+    <div class="index-list">
+      <a class="index-row" href="/journal/" data-reveal><span class="index-number">01</span><span class="index-name">Journal</span><span class="index-description">Pensamentos em processo, textos e observações.</span><span class="index-arrow">↗</span></a>
+      <a class="index-row" href="/now/" data-reveal><span class="index-number">02</span><span class="index-name">Now</span><span class="index-description">O que ocupa meu tempo neste momento.</span><span class="index-arrow">↗</span></a>
+      <a class="index-row" href="/projects/" data-reveal><span class="index-number">03</span><span class="index-name">Projects</span><span class="index-description">Trabalhos, experimentos e coisas em andamento.</span><span class="index-arrow">↗</span></a>
+      <a class="index-row" href="/collections/" data-reveal><span class="index-number">04</span><span class="index-name">Collections</span><span class="index-description">Objetos, música, livros e referências reunidas.</span><span class="index-arrow">↗</span></a>
+      <a class="index-row index-row-featured" href="/tribuna/" data-reveal><span class="index-number">05</span><span class="index-name">Tribuna<span class="registered">®</span></span><span class="index-description">Uma publicação independente.</span><span class="index-arrow">↗</span></a>
+    </div>
+  </section>
+
+  <section class="closing-note" data-scroll-section>
+    <span class="eyebrow">A SMALL NOTE</span>
+    <p data-reveal>Nem tudo precisa estar pronto para merecer um lugar.</p>
+    <span class="closing-index">N / 001</span>
+  </section>
+</BaseLayout>
