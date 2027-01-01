@@ -13,13 +13,13 @@ const projects = (await getCollection("pages"))
   </section>
   <section class="project-grid">
     {projects.length ? projects.map((project, index) => (
-      <article class:list={["project-card", index === 0 && "project-card-large"]} data-reveal>
+      <a href={`/projects/${project.id.split("/").pop()}/`} class:list={["project-card", index === 0 && "project-card-large"]} data-reveal>
         <div class:list={["project-art", index % 3 === 0 ? "art-one" : index % 3 === 1 ? "art-two" : "art-three"]}>
           <span>{String(index + 1).padStart(2, "0")}</span><b>{project.data.titulo ?? project.id.split("/").pop()}</b>
         </div>
         <div class="project-caption"><h2>{project.data.titulo ?? project.id.split("/").pop()}</h2><span>{project.data.periodo ?? ""} / {project.data.estado ?? "PROJECT"}</span></div>
         <p>{project.data.descricao ?? ""}</p>
-      </article>
+      </a>
     )) : <p class="empty-state">Ainda não há projetos publicados. Adicione arquivos Markdown em content/projects/.</p>}
   </section>
 </BaseLayout>
