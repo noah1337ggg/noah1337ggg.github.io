@@ -15,11 +15,11 @@ const entries = (await getCollection("pages"))
   <section class="content-list">
     <div class="section-heading"><span class="eyebrow">LATEST ENTRIES</span><span class="eyebrow">2027 — ∞</span></div>
     {entries.length ? entries.map((entry) => (
-      <article class="journal-entry" data-reveal>
+      <a class="journal-entry" href={`/journal/${entry.id.split("/").pop()}/`} data-reveal>
         <span class="eyebrow">{entry.data.data ?? "SEM DATA"} / {entry.data.categoria ?? "JOURNAL"}</span>
         <h2>{entry.data.titulo ?? entry.id.split("/").pop()}</h2>
         <p>{entry.data.descricao ?? entry.body.split("\n").find((line) => line.trim() && !line.startsWith("#"))}</p>
-      </article>
+      </a>
     )) : <p class="empty-state">Ainda não há publicações. Adicione um arquivo Markdown em content/journal/.</p>}
   </section>
 </BaseLayout>
