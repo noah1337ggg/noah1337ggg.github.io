@@ -1,0 +1,43 @@
+---
+import "../styles/global.css";
+const { title = "Noah", description = "Arquivo pessoal, ideias e projetos." } = Astro.props;
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#e9e8e2" />
+    <meta name="description" content={description} />
+    <title>{title} — Noah</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <slot name="head" />
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="site-header">
+        <a class="wordmark" href="/" aria-label="Noah, início">Noah<span>®</span></a>
+        <nav class="primary-nav" aria-label="Navegação principal">
+          <a href="/journal/">Journal</a>
+          <a href="/now/">Now</a>
+          <a href="/projects/">Projects</a>
+          <a href="/collections/">Collections</a>
+          <a href="/tribuna/">Tribuna</a>
+        </nav>
+        <span class="header-index">PERSONAL ARCHIVE&nbsp; / &nbsp;2027</span>
+        <button class="menu-toggle" aria-label="Abrir navegação" aria-expanded="false"><span></span><span></span></button>
+      </header>
+      <main id="main-content"><slot /></main>
+      <footer class="site-footer">
+        <a class="wordmark" href="/">Noah<span>®</span></a>
+        <span>Um arquivo em construção.</span>
+        <span class="footer-mark">MACEIÓ · BRASIL</span>
+      </footer>
+    </div>
+    <script>
+      import "../scripts/site.js";
+    </script>
+  </body>
+</html>
