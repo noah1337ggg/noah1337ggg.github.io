@@ -1,0 +1,168 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+const issue = {
+  number: "04",
+  date: "2027",
+  title: "Quarta edição",
+  edition: "QUARTA EDIÇÃO"
+};
+---
+<BaseLayout
+  title="N.º 04 | Tribuna Noahniana"
+  section="Tribuna"
+  description="Página de leitura da quarta edição da Tribuna Noahniana."
+>
+  <section class="issue-detail-hero">
+    <div class="eyebrow">
+      <span>TRIBUNA NOAHNIANA / N.º 04</span>
+      <span>2027</span>
+    </div>
+    <p class="issue-detail-kicker">QUARTA EDIÇÃO</p>
+    <h1>Quarta edição<span>.</span></h1>
+    <div class="issue-detail-foot">
+      <span>NOAH HARRISON · EDITOR</span>
+      <span>PUBLICAÇÃO INDEPENDENTE</span>
+    </div>
+  </section>
+
+  <section class="issue-reader">
+    <a class="collection-back" href="/tribuna/">
+      <span aria-hidden="true">←</span> Todas as edições
+    </a>
+
+    <div class="reader-heading">
+      <span class="eyebrow">LEITURA DIGITAL</span>
+      <span class="eyebrow">N.º 04 / 2027</span>
+    </div>
+
+    <div class="publication-embed" aria-label="Leitor da edição 04">
+      <!--
+        CANVA EMBED:
+        Quando a edição estiver publicada no Canva, substitua o bloco .embed-placeholder
+        pelo código de incorporação fornecido em Compartilhar > Incorporar.
+        Não cole o link de compartilhamento comum aqui. Use o código de embed.
+      -->
+      <div class="embed-placeholder">
+        <span class="eyebrow">N.º 04 / 2027</span>
+        <strong>O leitor desta edição será incorporado aqui.</strong>
+        <p>Cole o código de incorporação do Canva neste espaço quando estiver pronto.</p>
+        <span class="embed-instruction">CANVA EMBED · A ADICIONAR</span>
+      </div>
+    </div>
+
+    <div class="reader-footer">
+      <span class="eyebrow">FIM DA EDIÇÃO · N.º 04</span>
+      <a class="collection-back" href="/tribuna/">Voltar ao arquivo <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+
+  <style>
+    .issue-detail-hero {
+      min-height: 440px;
+      padding: 28px var(--gutter) 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--ink);
+      color: var(--paper);
+    }
+    .issue-detail-hero > .eyebrow, .issue-detail-foot {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      color: #a5a69e;
+      font: 10px/1.5 var(--mono);
+      letter-spacing: .055em;
+    }
+    .issue-detail-kicker {
+      margin: 65px 0 0;
+      font: 10px var(--mono);
+      letter-spacing: .12em;
+      color: #a5a69e;
+    }
+    .issue-detail-hero h1 {
+      max-width: 1100px;
+      margin: 20px 0 65px;
+      font-size: clamp(54px, 10vw, 140px);
+      line-height: .9;
+      letter-spacing: -.085em;
+      font-weight: 600;
+      overflow-wrap: anywhere;
+    }
+    .issue-detail-hero h1 span { color: #a5a69e; }
+    .issue-reader { padding: 34px var(--gutter) 110px; }
+    .reader-heading {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      margin: 74px 0 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+      color: var(--muted);
+    }
+    .publication-embed {
+      width: 100%;
+      min-height: 72vh;
+      background: #deddd6;
+      overflow: hidden;
+    }
+    .embed-placeholder {
+      min-height: 72vh;
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      text-align: center;
+      color: var(--muted);
+      border: 1px dashed #aaa99f;
+    }
+    .embed-placeholder strong {
+      max-width: 520px;
+      color: var(--ink);
+      font: clamp(28px, 4vw, 52px)/1.05 var(--serif);
+      font-weight: 400;
+      letter-spacing: -.04em;
+    }
+    .embed-placeholder p {
+      max-width: 420px;
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.7;
+    }
+    .embed-instruction {
+      margin-top: 18px;
+      font: 9px var(--mono);
+      letter-spacing: .1em;
+    }
+    .reader-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      margin-top: 20px;
+      padding-top: 17px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+    }
+    :global(.publication-embed iframe) {
+      display: block;
+      width: 100%;
+      min-height: 72vh;
+      border: 0;
+    }
+    @media (max-width: 640px) {
+      .issue-detail-hero { min-height: 360px; }
+      .issue-detail-hero > .eyebrow, .issue-detail-foot, .reader-heading, .reader-footer {
+        flex-wrap: wrap;
+      }
+      .issue-detail-hero h1 { font-size: clamp(48px, 13vw, 76px); }
+      .issue-reader { padding-bottom: 80px; }
+      .reader-heading { margin-top: 52px; }
+      .publication-embed, .embed-placeholder { min-height: 62vh; }
+      :global(.publication-embed iframe) { min-height: 62vh; }
+      .embed-placeholder { padding: 22px; }
+    }
+  </style>
+</BaseLayout>
