@@ -1,10 +1,10 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 const issues = [
-  { number: "01", date: "30 NOV 2026", title: "Edição inaugural", year: "2026" },
-  { number: "02", date: "18 DEZ 2026", title: "Segunda edição", year: "2026" },
-  { number: "03", date: "25 DEZ 2026", title: "Terceira edição", year: "2026" },
-  { number: "04", date: "2027", title: "Quarta edição", year: "2027" }
+  { number: "01", date: "30 NOV 2026", title: "Edição inaugural", year: "2026", href: "/tribuna/01/" },
+  { number: "02", date: "18 DEZ 2026", title: "A decadência do álbum de estúdio", year: "2026", href: "/tribuna/02/" },
+  { number: "03", date: "25 DEZ 2026", title: "Entre máscaras, ideias e descobertas", year: "2026", href: "/tribuna/03/" },
+  { number: "04", date: "2027", title: "Quarta edição", year: "2027", href: "/tribuna/04/" }
 ];
 ---
 <BaseLayout title="A Tribuna Noahniana" section="Tribuna" description="A Tribuna Noahniana. Publicação independente de Noah Harrison.">
@@ -17,13 +17,29 @@ const issues = [
   <section class="issue-list">
     <div class="section-heading"><span class="eyebrow">ARQUIVO DE EDIÇÕES</span><span class="eyebrow">N.º 01—04</span></div>
     {issues.map((issue) => (
-      <article class="issue-row issue-placeholder" data-reveal aria-label={`Edição ${issue.number}, ${issue.date}`}>
+      <a class="issue-row issue-link" href={issue.href} data-reveal aria-label={`Abrir edição ${issue.number}: ${issue.title}`}>
         <span class="eyebrow">N.º {issue.number} / {issue.date}</span>
         <h2>{issue.title}</h2>
-        <span class="issue-status">LINK EM BREVE</span>
+        <span class="issue-status">ABRIR EDIÇÃO</span>
         <b aria-hidden="true">↗</b>
-      </article>
+      </a>
     ))}
-    <p class="update-note eyebrow">ARQUIVO EM ATUALIZAÇÃO · OS LINKS DAS EDIÇÕES SERÃO ADICIONADOS</p>
+    <p class="update-note eyebrow">LEITURA DIGITAL · PUBLICAÇÃO INDEPENDENTE · 2026—2027</p>
   </section>
+  <style>
+    .issue-link { color: inherit; text-decoration: none; transition: padding .35s var(--ease), background .35s var(--ease); }
+    .issue-link:hover { padding-inline: 18px; background: var(--acid); }
+    .issue-link:focus-visible { background: var(--acid); }
+    .issue-link .issue-status { text-align: right; }
+    @media (max-width: 760px) {
+      .issue-link { grid-template-columns: minmax(0, 1fr) 25px; gap: 8px 10px; padding: 22px 0; }
+      .issue-link h2, .issue-link > .eyebrow, .issue-link .issue-status { grid-column: 1; }
+      .issue-link h2 { line-height: 1.12; }
+      .issue-link b { grid-column: 2; grid-row: 1 / 4; }
+      .issue-link .issue-status { text-align: left; }
+    }
+    @media (hover: none) {
+      .issue-link:hover { padding-inline: 0; background: transparent; }
+    }
+  </style>
 </BaseLayout>
