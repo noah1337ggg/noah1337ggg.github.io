@@ -27,12 +27,26 @@ const issues = [
     <p class="update-note eyebrow">LEITURA DIGITAL · PUBLICAÇÃO INDEPENDENTE · 2026—2027</p>
   </section>
   <style>
-    .issue-link { color: inherit; text-decoration: none; transition: padding .35s var(--ease), background .35s var(--ease); }
-    .issue-link:hover { padding-inline: 18px; background: var(--acid); }
-    .issue-link:focus-visible { background: var(--acid); }
+    .issue-link {
+      color: inherit;
+      text-decoration: none;
+      transition: padding .35s var(--ease), background .35s var(--ease);
+    }
     .issue-link .issue-status { text-align: right; }
+    @media (hover: hover) and (pointer: fine) {
+      .issue-link:hover {
+        padding-inline: clamp(10px, 1.4vw, 18px);
+        background: var(--acid);
+      }
+      .issue-link:hover b { transform: translate(4px, -4px); }
+    }
+    .issue-link:focus-visible { background: var(--acid); }
     @media (max-width: 760px) {
-      .issue-link { grid-template-columns: minmax(0, 1fr) 25px; gap: 8px 10px; padding: 22px 0; }
+      .issue-link {
+        grid-template-columns: minmax(0, 1fr) 25px;
+        gap: 8px 10px;
+        padding: 22px 0;
+      }
       .issue-link h2, .issue-link > .eyebrow, .issue-link .issue-status { grid-column: 1; }
       .issue-link h2 { line-height: 1.12; }
       .issue-link b { grid-column: 2; grid-row: 1 / 4; }
@@ -40,6 +54,7 @@ const issues = [
     }
     @media (hover: none) {
       .issue-link:hover { padding-inline: 0; background: transparent; }
+      .issue-link:hover b { transform: none; }
     }
   </style>
 </BaseLayout>
