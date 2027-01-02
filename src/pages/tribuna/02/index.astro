@@ -36,18 +36,18 @@ const issue = {
     </div>
 
     <div class="publication-embed" aria-label="Leitor da edição 02">
-      <!--
-        CANVA EMBED:
-        Quando a edição estiver publicada no Canva, substitua o bloco .embed-placeholder
-        pelo código de incorporação fornecido em Compartilhar > Incorporar.
-        Não cole o link de compartilhamento comum aqui. Use o código de embed.
-      -->
-      <div class="embed-placeholder">
-        <span class="eyebrow">N.º 02 / 18 DEZ 2026</span>
-        <strong>O leitor desta edição será incorporado aqui.</strong>
-        <p>Cole o código de incorporação do Canva neste espaço quando estiver pronto.</p>
-        <span class="embed-instruction">CANVA EMBED · A ADICIONAR</span>
+      <div class="canva-frame" style="position: relative; width: 100%; height: 0; padding-top: 141.4286%; padding-bottom: 0; margin: 0; overflow: hidden;">
+        <iframe
+          loading="lazy"
+          style="position: absolute; width: 100%; height: 100%; top: 0; left: 0; border: none; padding: 0; margin: 0;"
+          src="https://www.canva.com/design/DAHeIRSk4zE/C6bcFYp5gLEB9r1lov5dlA/view?embed"
+          allowfullscreen="allowfullscreen"
+          allow="fullscreen"
+          title="Tribuna Noahniana, edição 02"
+        ></iframe>
       </div>
+      <a class="canva-credit" href="https://www.canva.com/design/DAHeIRSk4zE/C6bcFYp5gLEB9r1lov5dlA/view?utm_content=DAHeIRSk4zE&amp;utm_campaign=designshare&amp;utm_medium=embeds&amp;utm_source=link" target="_blank" rel="noopener">N.º 02-D</a>
+      <span class="canva-credit">by Noah Gabriel</span>
     </div>
 
     <div class="reader-footer">
@@ -146,6 +146,14 @@ const issue = {
       border-top: 1px solid var(--line);
       color: var(--muted);
     }
+    .canva-credit {
+      display: inline-block;
+      margin: 10px 12px 0 0;
+      color: var(--muted);
+      font: 10px/1.5 var(--mono);
+      text-decoration: none;
+    }
+    .canva-credit:hover { color: var(--ink); }
     :global(.publication-embed iframe) {
       display: block;
       width: 100%;
