@@ -1,0 +1,68 @@
+
+---
+import CollectionDetail from "../../../components/CollectionDetail.astro";
+
+const books = [
+  {
+    number: "001",
+    title: "A Metamorfose",
+    author: "Franz Kafka",
+    category: "LITERATURA"
+  },
+  {
+    number: "002",
+    title: "A Morte de Ivan Ilitch",
+    author: "Liev Tolstói",
+    category: "LITERATURA"
+  },
+  {
+    number: "003",
+    title: "A Revolução dos Bichos",
+    author: "George Orwell",
+    category: "LITERATURA"
+  },
+  {
+    number: "004",
+    title: "Cartas de um Diabo a Seu Aprendiz",
+    author: "C. S. Lewis",
+    category: "RELIGIÃO"
+  },
+  {
+    number: "005",
+    title: "Cristianismo Puro e Simples",
+    author: "C. S. Lewis",
+    category: "RELIGIÃO"
+  },
+  {
+    number: "006",
+    title: "Crime e Castigo",
+    author: "Fiódor Dostoiévski",
+    category: "LITERATURA"
+  },
+  {
+    number: "007",
+    title: "Noites Brancas",
+    author: "Fiódor Dostoiévski",
+    category: "LITERATURA"
+  },
+  {
+    number: "008",
+    title: "O Livro da Política",
+    author: "Autores diversos",
+    category: "POLÍTICA"
+  },
+  {
+    number: "009",
+    title: "Ortodoxia",
+    author: "G. K. Chesterton",
+    category: "RELIGIÃO"
+  }
+];
+---
+
+<CollectionDetail
+  title="Livros"
+  number="002"
+  description="Uma biblioteca em construção: literatura, filosofia, religião, política e outras formas de conhecimento."
+  items={books}
+/>

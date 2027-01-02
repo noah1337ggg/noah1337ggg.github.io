@@ -1,0 +1,26 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+const collections = [
+  { n: "001", title: "Discos", note: "Música gravada, edições e capas.", href: "/collections/discos/" },
+  { n: "002", title: "Livros", note: "Leituras, autores e bibliografia.", href: "/collections/livros/" },
+  { n: "003", title: "Design", note: "Objetos, sistemas e referências visuais.", href: "/collections/design/" }
+];
+---
+<BaseLayout title="Collections" section="Collections" description="Pequenos arquivos de coisas que merecem ser revisitadas.">
+  <section class="interior-hero">
+    <div class="eyebrow"><span>04 / GATHERED THINGS</span><span>PERSONAL INDEX</span></div>
+    <h1 class="interior-title" data-reveal>Collections<span>.</span></h1>
+    <p class="interior-intro" data-reveal>Pequenos arquivos de coisas que merecem ser revisitadas.</p>
+  </section>
+  <section class="collection-list">
+    {collections.map((item) => (
+      <a class="collection-row" href={item.href} data-reveal>
+        <span class="eyebrow">COL. {item.n}</span>
+        <h2>{item.title}</h2>
+        <span class="collection-note">{item.note}</span>
+        <b aria-hidden="true">↗</b>
+      </a>
+    ))}
+  </section>
+  <p class="update-note eyebrow">COLEÇÕES EM FORMAÇÃO · NOVOS ITENS SERÃO ADICIONADOS GRADUALMENTE</p>
+</BaseLayout>

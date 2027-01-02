@@ -1,0 +1,54 @@
+
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const entries = [
+  {
+    date: "2027",
+    type: "NOTAS",
+    title: "Três iniciativas, diferentes horizontes",
+    text: "A Tribuna Noahniana, a Harrison Dynamics e a HarrisonPOWER representam três iniciativas em campos distintos: publicação independente, desenvolvimento empresarial e pesquisa em tecnologia de processadores. Projetos com propósitos próprios, mas unidos pelo interesse em criar, investigar e desenvolver ideias.",
+    status: "EM DESENVOLVIMENTO"
+  }
+];
+---
+
+<BaseLayout
+  title="Journal"
+  section="Journal"
+  description="Textos, anotações e ideias ainda em movimento."
+>
+  <section class="interior-hero">
+    <div class="eyebrow">
+      <span>01 / WRITING</span>
+      <span>JOURNAL</span>
+    </div>
+
+    <h1 class="interior-title" data-reveal>
+      Journal<span>.</span>
+    </h1>
+
+    <p class="interior-intro" data-reveal>
+      Textos, anotações e ideias ainda em movimento.
+    </p>
+  </section>
+
+  <section class="content-list">
+    <div class="section-heading">
+      <span class="eyebrow">LATEST ENTRIES</span>
+      <span class="eyebrow">2027 — ∞</span>
+    </div>
+
+    {entries.map((entry) => (
+      <article class="journal-entry" data-reveal>
+        <div class="entry-meta eyebrow">
+          <span>{entry.date} / {entry.type}</span>
+          <span>{entry.status}</span>
+        </div>
+
+        <h2>{entry.title}</h2>
+        <p>{entry.text}</p>
+      </article>
+    ))}
+  </section>
+</BaseLayout>

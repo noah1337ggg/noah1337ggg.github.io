@@ -1,0 +1,29 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+const issues = [
+  { number: "01", date: "30 NOV 2026", title: "Edição inaugural", year: "2026" },
+  { number: "02", date: "18 DEZ 2026", title: "Segunda edição", year: "2026" },
+  { number: "03", date: "25 DEZ 2026", title: "Terceira edição", year: "2026" },
+  { number: "04", date: "2027", title: "Quarta edição", year: "2027" }
+];
+---
+<BaseLayout title="A Tribuna Noahniana" section="Tribuna" description="A Tribuna Noahniana. Publicação independente de Noah Harrison.">
+  <section class="tribuna-hero">
+    <div class="eyebrow"><span>05 / INDEPENDENT PUBLICATION</span><span>NOAH HARRISON · EDITOR</span></div>
+    <p class="tribuna-overline">PUBLICAÇÃO INDEPENDENTE</p>
+    <h1 class="tribuna-title">TRIBUNA<span>®</span></h1>
+    <div class="tribuna-subline"><span>A TRIBUNA NOAHNIANA</span><span>DESDE 2026</span></div>
+  </section>
+  <section class="issue-list">
+    <div class="section-heading"><span class="eyebrow">ARQUIVO DE EDIÇÕES</span><span class="eyebrow">N.º 01—04</span></div>
+    {issues.map((issue) => (
+      <article class="issue-row issue-placeholder" data-reveal aria-label={`Edição ${issue.number}, ${issue.date}`}>
+        <span class="eyebrow">N.º {issue.number} / {issue.date}</span>
+        <h2>{issue.title}</h2>
+        <span class="issue-status">LINK EM BREVE</span>
+        <b aria-hidden="true">↗</b>
+      </article>
+    ))}
+    <p class="update-note eyebrow">ARQUIVO EM ATUALIZAÇÃO · OS LINKS DAS EDIÇÕES SERÃO ADICIONADOS</p>
+  </section>
+</BaseLayout>

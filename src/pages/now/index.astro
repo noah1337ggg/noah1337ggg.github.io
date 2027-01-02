@@ -1,0 +1,27 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+const entries = [
+  { n: "01", label: "STUDY", title: "Estudando", body: "Matemática, Economia, Design, Alemão, Literatura e Física." },
+  { n: "02", label: "MAKING", title: "Fazendo", body: "Trabalhando no meu site e desenvolvendo projetos pessoais." },
+  { n: "03", label: "READING", title: "Lendo", body: "A Morte de Ivan Ilitch, de Lev Tolstói." },
+  { n: "04", label: "LISTENING", title: "Ouvindo", body: "Jorge Ben: Lorraine" },
+  { n: "05", label: "EXPLORING", title: "Explorando", body: "Novos rumos, ideias e possibilidades." }
+];
+---
+<BaseLayout title="Now" section="Now" description="O que está acontecendo agora.">
+  <section class="interior-hero">
+    <div class="eyebrow"><span>02 / CURRENT STATE</span><span>UPDATED 01 JAN 2027</span></div>
+    <h1 class="interior-title" data-reveal>Now<span>.</span></h1>
+    <p class="interior-intro" data-reveal>Um retrato provisório do que está acontecendo agora.</p>
+  </section>
+  <section class="now-grid">
+    {entries.map((item) => (
+      <article class="now-item" data-reveal>
+        <span class="eyebrow">{item.n} / {item.label}</span>
+        <h2>{item.title}</h2>
+        <p>{item.body}</p>
+      </article>
+    ))}
+  </section>
+  <p class="update-note eyebrow">ESTA PÁGINA MUDA COM O TEMPO · ÚLTIMA REVISÃO: 02.01.2027</p>
+</BaseLayout>

@@ -1,0 +1,70 @@
+
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const {
+  title,
+  number,
+  description,
+  items = []
+} = Astro.props;
+---
+
+<BaseLayout
+  title={`${title} | Coleções`}
+  section="Collections"
+  description={description}
+>
+  <section class="interior-hero">
+    <div class="eyebrow">
+      <span>04 / PERSONAL INDEX</span>
+      <span>COLLECTION {number}</span>
+    </div>
+
+    <h1 class="interior-title" data-reveal>
+      {title}<span>.</span>
+    </h1>
+
+    <p class="interior-intro" data-reveal>{description}</p>
+  </section>
+
+  <section class="collection-detail">
+    <a class="collection-back" href="/collections/">
+      <span aria-hidden="true">←</span> Todas as coleções
+    </a>
+
+    {items.length > 0 ? (
+      <>
+        <div class="section-heading">
+          <span class="eyebrow">CATALOGUE / {number}</span>
+          <span class="eyebrow">{items.length} ITEMS</span>
+        </div>
+
+        <div class="collection-items">
+          {items.map((item) => (
+            <article class="journal-entry" data-reveal>
+              <div class="entry-meta eyebrow">
+                <span>{item.number} / {item.category}</span>
+                <span>{item.status || "EM COLEÇÃO"}</span>
+              </div>
+
+              <h2>{item.title}</h2>
+              <p>{item.author}</p>
+            </article>
+          ))}
+        </div>
+      </>
+    ) : (
+      <div class="collection-empty" data-reveal>
+        <span class="eyebrow">
+          COL. {number} / ARQUIVO EM FORMAÇÃO
+        </span>
+        <h2>Este arquivo ainda está sendo organizado.</h2>
+        <p>
+          Os itens desta coleção serão acrescentados e documentados
+          gradualmente. Por enquanto, esta página já tem seu lugar no índice.
+        </p>
+      </div>
+    )}
+  </section>
+</BaseLayout>

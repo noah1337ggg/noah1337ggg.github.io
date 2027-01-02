@@ -1,0 +1,428 @@
+
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+
+const references = [
+  {
+    number: "001",
+    category: "ARCHITECTURE",
+    title: "Pavilhão de Barcelona",
+    author: "Ludwig Mies van der Rohe",
+    year: "1929",
+    description:
+      "Proporção, materiais, planos e continuidade espacial. Um marco da arquitetura moderna.",
+    image:
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/BCN_Mies_van_der_Rohe_Pavillon.jpg/1280px-BCN_Mies_van_der_Rohe_Pavillon.jpg",
+    alt: "Vista exterior do Pavilhão de Barcelona",
+    credit: "Alice Wiegand / CC BY-SA 3.0",
+    source:
+      "https://commons.wikimedia.org/wiki/File:BCN_Mies_van_der_Rohe_Pavillon.jpg"
+  },
+  {
+    number: "002",
+    category: "INDUSTRIAL DESIGN",
+    title: "Braun SK 4",
+    author: "Dieter Rams e Hans Gugelot",
+    year: "1956",
+    description:
+      "Um projeto que combina clareza formal, funcionalidade e uma linguagem industrial rigorosa.",
+    image:
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Braun_SK_4.1.jpg/1280px-Braun_SK_4.1.jpg",
+    alt: "Rádio e toca-discos Braun SK 4",
+    credit: "With Associates / CC BY-SA 2.0",
+    source:
+      "https://commons.wikimedia.org/wiki/File:Braun_SK_4.1.jpg"
+  },
+  {
+    number: "003",
+    category: "GRAPHIC DESIGN / EDUCATION",
+    title: "Hochschule für Gestaltung Ulm",
+    author: "Escola de Ulm",
+    year: "1953–1968",
+    description:
+      "Uma experiência fundamental na aproximação entre design, método, tecnologia e pensamento sistemático.",
+    image:
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Hochschule_f%C3%BCr_Gestaltung%2C_Ulm.jpg/1920px-Hochschule_f%C3%BCr_Gestaltung%2C_Ulm.jpg",
+    alt: "Interior do edifício da Escola de Design de Ulm",
+    credit: "Martin3d / CC BY-SA 3.0",
+    source:
+      "https://commons.wikimedia.org/wiki/File:Hochschule_für_Gestaltung,_Ulm.jpg"
+  },
+  {
+    number: "004",
+    category: "ARCHITECTURE",
+    title: "Congresso Nacional",
+    author: "Oscar Niemeyer",
+    year: "1958–1960",
+    description:
+      "A composição monumental de volumes geométricos que se tornou uma das imagens mais reconhecíveis de Brasília.",
+    image:
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Brasilia_National_Congress.JPG/1280px-Brasilia_National_Congress.JPG",
+    alt: "Palácio do Congresso Nacional em Brasília",
+    credit: "Xenia Antunes / Domínio público",
+    source:
+      "https://commons.wikimedia.org/wiki/File:Brasilia_National_Congress.JPG"
+  }
+];
+
+const furtherReferences = [
+  {
+    number: "005",
+    category: "GRAPHIC DESIGN",
+    title: "Grid suíço e tipografia",
+    description:
+      "Josef Müller-Brockmann, sistemas de composição, hierarquia e comunicação visual."
+  },
+  {
+    number: "006",
+    category: "BRAZILIAN DESIGN",
+    title: "Alexandre Wollner",
+    description:
+      "Identidade visual, desenho de sistemas e desenvolvimento do design moderno brasileiro."
+  },
+  {
+    number: "007",
+    category: "INDUSTRIAL DESIGN",
+    title: "Dieter Rams",
+    description:
+      "Sistemas de produto, Braun, funcionalidade e princípios de design."
+  },
+  {
+    number: "008",
+    category: "ARCHITECTURE",
+    title: "Cadeira Barcelona",
+    description:
+      "Mobiliário moderno, materiais, estrutura e relação entre arquitetura e objeto."
+  }
+];
+---
+
+<BaseLayout
+  title="Design | Coleções"
+  section="Collections"
+  description="Referências de design gráfico, industrial, arquitetura e cultura visual."
+>
+  <section class="interior-hero">
+    <div class="eyebrow">
+      <span>04 / PERSONAL INDEX</span>
+      <span>COLLECTION 003</span>
+    </div>
+
+    <h1 class="interior-title" data-reveal>
+      Design<span>.</span>
+    </h1>
+
+    <p class="interior-intro" data-reveal>
+      Objetos, sistemas, tipografia, arquitetura e referências visuais.
+      Um arquivo em construção sobre a forma e sua relação com a função.
+    </p>
+  </section>
+
+  <section class="design-archive">
+    <a class="collection-back" href="/collections/">
+      <span aria-hidden="true">←</span>
+      Todas as coleções
+    </a>
+
+    <div class="section-heading">
+      <span class="eyebrow">SELECTED REFERENCES</span>
+      <span class="eyebrow">001 — 004</span>
+    </div>
+
+    <div class="design-grid">
+      {references.map((item) => (
+        <article class="design-card" data-reveal>
+          <a
+            class="design-image-link"
+            href={item.source}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={`Ver fonte da imagem: ${item.title}`}
+          >
+            <img
+              src={item.image}
+              alt={item.alt}
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="image-index">{item.number}</span>
+            <span class="image-open" aria-hidden="true">↗</span>
+          </a>
+
+          <div class="design-meta eyebrow">
+            <span>{item.number} / {item.category}</span>
+            <span>{item.year}</span>
+          </div>
+
+          <h2>{item.title}</h2>
+          <p class="design-author">{item.author}</p>
+          <p class="design-description">{item.description}</p>
+
+          <a
+            class="design-credit"
+            href={item.source}
+            target="_blank"
+            rel="noreferrer"
+          >
+            IMAGE CREDIT: {item.credit} ↗
+          </a>
+        </article>
+      ))}
+    </div>
+
+    <section class="design-notes" data-reveal>
+      <div class="section-heading">
+        <span class="eyebrow">FURTHER STUDY</span>
+        <span class="eyebrow">INDEX / 005 — ∞</span>
+      </div>
+
+      <h2>Outras referências<span>.</span></h2>
+
+      <div class="design-reference-list">
+        {furtherReferences.map((item) => (
+          <article class="design-reference">
+            <span class="eyebrow">
+              {item.number} / {item.category}
+            </span>
+            <h3>{item.title}</h3>
+            <p>{item.description}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <footer class="design-footer">
+      <span class="eyebrow">PERSONAL DESIGN ARCHIVE</span>
+      <span class="eyebrow">MACEIÓ, BR — 2027</span>
+    </footer>
+  </section>
+</BaseLayout>
+
+<style>
+  .design-archive {
+    width: min(100% - 3rem, 1440px);
+    margin-inline: auto;
+    padding: 0 0 8rem;
+  }
+
+  .design-archive > .section-heading {
+    margin-top: 4rem;
+  }
+
+  .design-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(1.5rem, 3vw, 3.5rem);
+    row-gap: clamp(3rem, 6vw, 6rem);
+    margin-top: 2.5rem;
+  }
+
+  .design-card {
+    min-width: 0;
+  }
+
+  .design-image-link {
+    position: relative;
+    display: block;
+    width: 100%;
+    overflow: hidden;
+    background: var(--surface-secondary, #e9e8e4);
+    aspect-ratio: 4 / 3;
+  }
+
+  .design-image-link img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 700ms cubic-bezier(.2, .7, .2, 1);
+  }
+
+  .design-image-link:hover img {
+    transform: scale(1.035);
+  }
+
+  .image-index,
+  .image-open {
+    position: absolute;
+    bottom: 1rem;
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    background: rgba(255, 255, 255, .88);
+    color: #171717;
+    font-family: var(--font-mono, monospace);
+    font-size: .7rem;
+  }
+
+  .image-index {
+    left: 1rem;
+  }
+
+  .image-open {
+    right: 1rem;
+    transition: transform 250ms ease;
+  }
+
+  .design-image-link:hover .image-open {
+    transform: translate(2px, -2px);
+  }
+
+  .design-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    margin-top: 1.25rem;
+  }
+
+  .design-meta span:last-child {
+    flex-shrink: 0;
+  }
+
+  .design-card h2 {
+    margin: .85rem 0 .3rem;
+  }
+
+  .design-author {
+    margin-bottom: .8rem;
+    opacity: .65;
+  }
+
+  .design-description {
+    max-width: 38rem;
+  }
+
+  .design-credit {
+    display: inline-block;
+    margin-top: 1rem;
+    font-family: var(--font-mono, monospace);
+    font-size: .65rem;
+    line-height: 1.6;
+    opacity: .6;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    transition: opacity 200ms ease;
+  }
+
+  .design-credit:hover {
+    opacity: 1;
+  }
+
+  .design-notes {
+    margin-top: clamp(6rem, 10vw, 10rem);
+  }
+
+  .design-notes h2 {
+    margin: 2.5rem 0;
+  }
+
+  .design-notes h2 span {
+    opacity: .5;
+  }
+
+  .design-reference-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: 1px solid var(--border, currentColor);
+  }
+
+  .design-reference {
+    min-width: 0;
+    padding: 1.75rem 2rem 1.75rem 0;
+    border-bottom: 1px solid var(--border, currentColor);
+  }
+
+  .design-reference:nth-child(odd) {
+    border-right: 1px solid var(--border, currentColor);
+  }
+
+  .design-reference:nth-child(even) {
+    padding-left: 2rem;
+  }
+
+  .design-reference h3 {
+    margin: .85rem 0 .5rem;
+  }
+
+  .design-reference p {
+    max-width: 35rem;
+  }
+
+  .design-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border, currentColor);
+    opacity: .6;
+  }
+
+  @media (min-width: 1600px) {
+    .design-archive {
+      width: min(100% - 8rem, 1440px);
+    }
+  }
+
+  @media (max-width: 900px) {
+    .design-archive {
+      width: calc(100% - 3rem);
+    }
+
+    .design-grid {
+      column-gap: 1.5rem;
+    }
+  }
+
+  @media (max-width: 700px) {
+    .design-archive {
+      width: calc(100% - 2.5rem);
+      padding-bottom: 5rem;
+    }
+
+    .design-grid {
+      grid-template-columns: 1fr;
+      gap: 3.5rem;
+      margin-top: 2rem;
+    }
+
+    .design-image-link {
+      aspect-ratio: 4 / 3;
+    }
+
+    .design-notes {
+      margin-top: 5rem;
+    }
+
+    .design-reference-list {
+      grid-template-columns: 1fr;
+    }
+
+    .design-reference:nth-child(odd) {
+      border-right: 0;
+    }
+
+    .design-reference:nth-child(even) {
+      padding-left: 0;
+    }
+
+    .design-reference {
+      padding: 1.5rem 0;
+    }
+
+    .design-footer {
+      flex-direction: column;
+      gap: .6rem;
+      margin-top: 3.5rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .design-image-link img,
+    .image-open {
+      transition: none;
+    }
+  }
+</style>

@@ -1,0 +1,65 @@
+---
+import "../styles/global.css";
+const {
+  title = "Noah",
+  description = "Arquivo pessoal, ideias, projetos e publicações.",
+  section = "Home"
+} = Astro.props;
+const nav = [
+  { label: "Journal", href: "/journal/", number: "01" },
+  { label: "Now", href: "/now/", number: "02" },
+  { label: "Projects", href: "/projects/", number: "03" },
+  { label: "Collections", href: "/collections/", number: "04" },
+  { label: "Tribuna", href: "/tribuna/", number: "05" },
+  { label: "Contato", href: "/contato/", number: "06" }
+];
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#e9e8e2" />
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="light" />
+    <title>{title} — Noah</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+    <slot name="head" />
+  </head>
+  <body data-section={section.toLowerCase()}>
+    <a class="skip-link" href="#main-content">Pular para o conteúdo</a>
+    <div class="reading-progress" aria-hidden="true"></div>
+    <div class="site-shell">
+      <header class="site-header">
+        <a class="wordmark" href="/" aria-label="Noah, início">Noah<span class="registered">®</span></a>
+        <nav class="primary-nav" id="primary-nav" aria-label="Navegação principal" aria-hidden="true" inert>
+          {nav.map((item) => (
+            <a href={item.href} aria-current={section === item.label ? "page" : undefined}>
+              <span class="nav-number">{item.number}</span>{item.label}
+            </a>
+          ))}
+        </nav>
+        <div class="header-meta">
+          <span>PERSONAL ARCHIVE</span>
+          <span class="header-clock" data-clock>--:--:--</span>
+        </div>
+        <button class="menu-toggle" type="button" aria-label="Abrir navegação" aria-expanded="false" aria-controls="primary-nav">
+          <span></span><span></span><span></span>
+          <span class="menu-label">MENU</span>
+        </button>
+      </header>
+      <main id="main-content"><slot /></main>
+      <footer class="site-footer">
+        <a class="wordmark footer-wordmark" href="/">Noah<span class="registered">®</span></a>
+        <span class="footer-note">Um arquivo em construção.</span>
+        <span class="footer-place">MACEIÓ · BRASIL</span>
+        <span class="footer-year">© 2027</span>
+      </footer>
+    </div>
+    <script>
+      import "../scripts/site.js";
+    </script>
+  </body>
+</html>
